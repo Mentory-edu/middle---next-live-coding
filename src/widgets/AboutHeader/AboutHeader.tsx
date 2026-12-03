@@ -1,14 +1,32 @@
-import Link from 'next/link';
+import { Avatar } from '@/shared/ui/avatar'
+import Link from 'next/link'
 
 export function AboutHeader() {
   return (
-    <header className="flex flex-col items-center gap-4 bg-amber-200">
-      <Link href="/">О нас</Link>
+    <header className="flex justify-between items-center">
+      <Link
+        prefetch={true}
+        href="/"
+      >
+        Лого About
+      </Link>
       <nav className="flex gap-4 justify-center">
-        <Link href="/about">About</Link>
-        <Link href="/articles">Articles</Link>
+        <Link
+          prefetch={true}
+          href="/articles"
+        >
+          Articles
+        </Link>
+        <Link
+          prefetch={true}
+          href="/signin"
+        >
+          Auth
+        </Link>
       </nav>
-      <p>Материалы по Frontend разработке</p>
+      <div>
+        <Avatar />
+      </div>
     </header>
-  );
+  )
 }

@@ -1,6 +1,6 @@
 import {notFound, redirect} from "next/navigation";
 
-const Page = async ({params, searchParams}) => {
+const Page = async ({params, searchParams}: PageProps<'/articles/[slug]'>) => {
 	console.log(await searchParams)
 	console.log(await params)
 
