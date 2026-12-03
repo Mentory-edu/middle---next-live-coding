@@ -3,8 +3,14 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
-} from '@/shared/ui/card';
+  CardTitle
+} from '@/shared/ui/card'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Home page',
+  description: 'Home page'
+}
 
 export default function Home() {
   return (
@@ -41,5 +47,5 @@ export default function Home() {
         </Card>
       </div>
     </div>
-  );
+  )
 }
