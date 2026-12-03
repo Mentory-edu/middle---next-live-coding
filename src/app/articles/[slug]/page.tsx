@@ -1,0 +1,21 @@
+import {notFound, redirect} from "next/navigation";
+
+const Page = async ({params, searchParams}) => {
+	console.log(await searchParams)
+	console.log(await params)
+
+	const {id} = await searchParams;
+
+	if(!id) {
+		// redirect('/articles/')
+		notFound()
+	}
+
+	return (
+		<div>
+			News detail
+		</div>
+	);
+};
+
+export default Page;
