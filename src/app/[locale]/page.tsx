@@ -1,3 +1,4 @@
+import {useTranslations} from 'next-intl';
 import {
   Card,
   CardContent,
@@ -6,17 +7,29 @@ import {
   CardTitle
 } from '@/shared/ui/card'
 import { Metadata } from 'next'
+import { LANGUAGES } from '@/config/i18n/languages';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = {
-  title: 'Home page',
-  description: 'Home page'
+export async function generateStaticParams() {
+  return LANGUAGES.map((lang) => ({locale: lang.code}));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('HomePage');
+  return {
+    title: t('title'),
+    description: t('description')
+  }
 }
 
 export default function Home() {
+  const t = useTranslations('HomePage');
+
   return (
     <div>
-      <h1>Платформа публикаций</h1>
+      <h1>{t('title')}</h1>
       <p>Материалы по Frontend разработке</p>
+      <p>{t('description')}</p>
       <div>
         <Card>
           <CardHeader>
