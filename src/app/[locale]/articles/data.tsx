@@ -61,10 +61,10 @@ export const articles: Article[] = [
 
 
 // Получить все статьи
-export const getArticles = async (): Promise<Article[]> => {
+export const getArticles = async (query : string | undefined): Promise<Article[]> => {
   return new Promise<Article[]>((resolve) => {
     setTimeout(() => {
-      resolve(articles);
+      resolve(query?.trim() ?articles.filter((art) => art.title.toLocaleLowerCase().includes(query.toLocaleLowerCase())) : articles);
     }, 1500);
   });
 };

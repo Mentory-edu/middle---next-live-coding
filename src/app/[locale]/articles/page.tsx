@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getArticles } from './data'
+import Searchfield from "@/widgets/searchfield";
 
 export const metadata: Metadata = {
   title: 'Articles Page',
@@ -8,11 +9,15 @@ export const metadata: Metadata = {
 }
 
 
-export default async function ArticlesPage() {
-  const articles = await getArticles()
+export default async function ArticlesPage({searchParams}) {
+	const {query} = await searchParams
+	const articles = await getArticles(query)
 
   return (
     <div>
+		<Searchfield
+			initialQuery={query}
+		/>
       <Link href="/articles/archive">Archive</Link>
       <ul>
         {articles.map((article, index) => (
