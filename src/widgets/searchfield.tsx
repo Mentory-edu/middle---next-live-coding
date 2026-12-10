@@ -1,34 +1,39 @@
-'use client'
+'use client';
 
-import { Input } from "@/shared/ui/input";
-import {Button} from "@/shared/ui/button";
-import {useRouter} from "next/navigation";
+import { Input } from '@/shared/ui/input';
+// import { Button } from '@/shared/ui/button';
+// import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useDebounce } from 'use-debounce';
+import { handleSearch } from './handleSearch';
 
-const Searchfield = ({initialQuery = ''}) => {
-	const router = useRouter();
+const Searchfield = ({ initialQuery = '' }) => {
+  const [query, setQuery] = useState(initialQuery);
 
-	const handleSearch = async (event: React.FormEvent<HTMLFormElement>) => {
-		event.preventDefault()
+  const [debouncedValue] = useDebounce(query, 800);
 
-		const searchQuery = event.target.query.value
-		console.log(searchQuery)
+  //   const router = useRouter();
 
-		if(!searchQuery.trim()){
-			return
-		}
+  //   const handleSearch = async () => {
+  //     if (debouncedValue.trim()) {
+  //       router.push(`/articles?query=${encodeURIComponent(debouncedValue)}`);
+  //       return;
+  //     } else {
+  //       router.push('/articles');
+  //     }
+  //   };
 
-		router.push(`/articles?query=${encodeURIComponent(searchQuery)}`);
-	}
+  useEffect(() => {
+    handleSearch(debouncedValue);
+  }, [debouncedValue]);
 
-	return (
-		<form onSubmit={handleSearch}>
-			<Button>Найти</Button>
-			<Input
-				name="query"
-				defaultValue={initialQuery}
-			/>
-		</form>
-	);
+  return (
+    <Input
+      name="query"
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
+    />
+  );
 };
 
 export default Searchfield;

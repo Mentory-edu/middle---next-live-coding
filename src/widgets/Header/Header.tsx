@@ -10,12 +10,15 @@ export function Header() {
         <Link prefetch={true} href="/about">
           About
         </Link>
+        <Link prefetch={true} href="/about-test">
+          About test
+        </Link>
         <Link prefetch={true} href="/articles">
           Articles
         </Link>
-		  <Link prefetch={true} href="/signin">
-			  Auth
-		  </Link>
+        <Link prefetch={true} href="/signin">
+          Auth
+        </Link>
       </nav>
       <p>Материалы по Frontend разработке</p>
     </header>
